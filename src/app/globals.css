@@ -1,26 +1,52 @@
+/*
+  globals.css
+  Fungsi: pengaturan tampilan global dan "design system" (aturan desain) Dear Everyone.
+  Dimuat sekali oleh layout.tsx dan berlaku untuk semua halaman.
+*/
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+  @theme mendaftarkan warna dan font sebagai "token" Tailwind.
+  Contoh: --color-sage otomatis membuat kelas bg-sage, text-sage, border-sage.
+  Jika ingin mengubah warna situs, cukup ubah nilainya di sini.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cream: #f6f1e7;       /* latar utama halaman */
+  --color-paper: #fffdf9;       /* latar kartu (putih hangat) */
+  --color-charcoal: #2f2f2d;    /* teks utama */
+  --color-taupe: #8a7e72;       /* teks sekunder */
+  --color-sage: #8a9a82;        /* aksen hijau lembut */
+  --color-sage-dark: #6f8068;   /* aksen saat disorot (hover) */
+  --color-line: #e6ddce;        /* garis pembatas tipis */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Judul memakai font serif yang elegan */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Warna saat teks diseleksi */
+::selection {
+  background: var(--color-sage);
+  color: #fff;
+}
+
+/* Cincin fokus yang jelas untuk pengguna keyboard (aksesibilitas) */
+:focus-visible {
+  outline: 2px solid var(--color-sage-dark);
+  outline-offset: 3px;
 }
